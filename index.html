@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/all.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="top_nav">
+        <div class="logo">
+          <h2>Anish<span>.</span></h2>
+        </div>
+        <div class="search">
+          <input type="search" id="search" placeholder="search here" />
+          <label for="search">
+            <i class="fas fa-search"></i>
+          </label>
+        </div>
+        <fas class="fas fa-bell"></fas>
+        <div class="user">
+          <img src="./images/fivicon.jpg" alt="" />
+        </div>
+      </div>
+      <div class="sidebar">
+        <ul>
+          <li class="active">
+            <a href="">
+              <i class="fas fa-home"></i>
+              <div>dashboard</div>
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <i class="fas fa-bar-chart"></i>
+              <div>skills</div>
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <i class="fas fa-users"></i>
+              <div>users</div>
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <i class="fas fa-user-graduate"></i>
+              <div>course</div>
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <i class="fas fa-chalkboard-teacher"></i>
+              <div>teacher</div>
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <i class="fas fa-cog"></i>
+              <div>setting</div>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="main">
+        <div class="cards">
+          <div class="card active">
+            <div class="content">
+              <div class="num">1234</div>
+              <h4>students</h4>
+            </div>
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="card">
+            <div class="content">
+              <div class="num">34</div>
+              <h4>teachers</h4>
+            </div>
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <div class="card">
+            <div class="content">
+              <div class="num">12</div>
+              <h4>course</h4>
+            </div>
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="card">
+            <div class="content">
+              <div class="num">123</div>
+              <h4>skills</h4>
+            </div>
+            <i class="fas fa-bar-chart"></i>
+          </div>
+        </div>
+        <div class="charts">
+          <div class="chart">
+            <h3>line chart</h3>
+            <canvas id="linechart"></canvas>
+          </div>
+          <div class="chart" id="round-chart">
+            <h3>circle chart</h3>
+            <canvas id="circlechart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./js/chart.umd.min.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,246 @@
+@font-face {
+  font-family: "font";
+  src: url("../fonts/Poppins-Regular.ttf");
+}
+
+:root {
+  --white: #fff;
+  --bg: #f5f5f5;
+  --main: #299863;
+  --black: #888;
+  --box-shadow: 0 7px 25px 0 rgba(0, 0, 0, 0.08);
+}
+
+html::-webkit-scrollbar {
+  width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  background-color: var(--main);
+  border-radius: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "font", sans-serif;
+  text-transform: capitalize;
+}
+/* navbar  */
+.top_nav {
+  position: fixed;
+  box-shadow: var(--box-shadow);
+  background-color: var(--white);
+  width: 100%;
+  height: 60px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 2fr 10fr 0.4fr 1fr;
+  align-items: center;
+  z-index: 1;
+}
+/* logo  */
+.top_nav .logo {
+  font-size: 15px;
+  font-weight: bold;
+}
+.top_nav .logo span {
+  color: var(--main);
+}
+/* user icon  */
+.user {
+  position: relative;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.user img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+}
+
+/* search  */
+.search {
+  position: relative;
+  width: 60%;
+  justify-self: center;
+}
+
+.search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 16px;
+  outline: none;
+  border: none;
+  background-color: var(--bg);
+  border-radius: 10px;
+}
+.search i {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  cursor: pointer;
+}
+
+/* sidebar  */
+
+.sidebar {
+  position: absolute;
+  top: 60px;
+  width: 260px;
+  height: 100vh;
+  background-color: var(--main);
+  overflow-x: hidden;
+}
+.sidebar ul {
+  margin-top: 20px;
+}
+.sidebar ul li {
+  width: 100%;
+  list-style: none;
+  margin: 10px 0;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+  background-color: var(--white);
+  transition: all 0.2s ease;
+}
+
+.sidebar ul li:hover a,
+.sidebar ul li.active a {
+  color: var(--main);
+}
+
+.sidebar ul li a {
+  width: 100%;
+  text-decoration: none;
+  height: 60px;
+  color: var(--white);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  text-transform: capitalize;
+}
+
+.sidebar ul li a i {
+  min-width: 60px;
+  font-size: 20px;
+  text-align: center;
+}
+
+/* main  */
+.main {
+  position: absolute;
+  top: 60px;
+  width: calc(100% - 260px);
+  left: 260px;
+  min-height: calc(100vh - 60px);
+  background-color: var(--bg);
+}
+/* cards  */
+.cards {
+  width: 100%;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 20px;
+}
+
+.cards .card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background-color: var(--white);
+  box-shadow: var(--box-shadow);
+  border-radius: 10px;
+  transition: all 0.3s linear;
+}
+
+.cards .card:hover,
+.cards .card.active {
+  background-color: var(--main);
+}
+
+.cards .card:hover .num,
+.cards .card.active .num,
+.cards .card:hover h4,
+.cards .card.active h4,
+.cards .card:hover i,
+.cards .card.active i {
+  color: var(--white);
+}
+
+.card .num {
+  font-size: 30px;
+  font-weight: 500px;
+  color: var(--main);
+}
+.card h4 {
+  color: var(--black);
+  text-transform: capitalize;
+  font-weight: 600px;
+}
+
+.card i {
+  font-size: 40px;
+  color: var(--main);
+}
+
+/* charts  */
+.charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-gap: 20px;
+  padding: 20px;
+  padding-top: 0;
+  width: 100%;
+}
+.chart {
+  width: 100%;
+  background-color: var(--white);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: var(--box-shadow);
+}
+.chart h3 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+/* ==================Media=================> */
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 80px;
+  }
+  .sidebar a div {
+    display: none;
+  }
+  .main {
+    position: absolute;
+    top: 60px;
+    width: calc(100% - 80px);
+    left: 80px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
